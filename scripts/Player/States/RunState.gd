@@ -66,7 +66,7 @@ func physics_update(delta: float) -> void:
 			player.velocity.x *= turn_slowdown
 			player.velocity.z *= turn_slowdown
 		
-		var target_angle := atan2(desired_direction.x, desired_direction.y)
+		var target_angle := atan2(desired_direction.x, desired_direction.z)
 		var current_angle := player.rotation.y
 		var angle_diff := fposmod(target_angle - current_angle + PI, TAU) - PI
 		player.rotation.y += angle_diff * rotation_speed * delta

@@ -10,6 +10,15 @@ var current_stamina: float = 100.0
 var invincible: bool = false
 
 @onready var state_machine: Node = $StateMachine
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
+func _ready() -> void:
+	for animation_name in ["Basics/Idle_B", "Movement/Walking_B", "Movement/Running_B"]:
+		var animation: Animation = animation_player.get_animation(animation_name)
+		if animation == null:
+			push_error("Player animation not found: %s" % animation_name)
+			continue
+		animation.loop_mode = Animation.LOOP_LINEAR
 
 func get_player_gravity() -> Vector3:
 	return Vector3(0, gravity, 0)

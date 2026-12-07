@@ -25,6 +25,7 @@ func _ready() -> void:
 	mouse_is_captured = capture_mouse_on_ready
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if mouse_is_captured else Input.MOUSE_MODE_VISIBLE
 
+
 func _physics_process(delta: float) -> void:
 	var parent := get_parent() as Node3D
 	if parent:
@@ -35,7 +36,8 @@ func _physics_process(delta: float) -> void:
 	
 	h_pivot.rotation.y = lerpf(h_pivot.rotation.y, camrot_h, delta * h_acceleration)
 	v_spring_arm.rotation.x = lerpf(v_spring_arm.rotation.x, camrot_v, delta * v_acceleration)
-	
+
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and mouse_is_captured:
 		camrot_h += -event.relative.x * h_sensitivity
@@ -43,6 +45,7 @@ func _input(event: InputEvent) -> void:
 		
 	if event.is_action_pressed("toggle_mouse_capture"):
 		switch_mouse()
+
 
 func switch_mouse() -> void:
 	mouse_is_captured = not mouse_is_captured
