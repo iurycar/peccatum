@@ -19,10 +19,6 @@ func physics_update(delta: float) -> void:
 
 	if player.current_stamina <= 0.0:
 		player.stamina_exhausted = true
-		# --------------------------------------
-		# TODO: Handle exhaustion state transition, transition to an "Exhausted" state or reduce speed.
-		# state_machine.transition_to("Exhausted")
-		# --------------------------------------
 		state_machine.transition_to("Walk")
 		return
 
