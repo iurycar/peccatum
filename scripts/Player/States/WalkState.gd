@@ -1,7 +1,9 @@
 extends State
 class_name WalkState
 
-@export var walk_speed := 4.0
+@export var walk_speed := 5.0
+@export var exhausted_speed := 3.0
+@export var current_speed := walk_speed
 @export var accel_time := 0.2
 @export var rotation_speed := 10.0
 
@@ -11,6 +13,7 @@ func _ready() -> void:
 	can_move = true
 
 func enter() -> void:
+	animation_name = "Exhausted Walk" if player.stamina_exhausted else "Walk"
 	super.enter()
 
 func physics_update(delta: float) -> void:
@@ -36,9 +39,16 @@ func physics_update(delta: float) -> void:
 	right = right.normalized()
 	var desired_direction := (forward * input_dir.y + right * input_dir.x).normalized()
 	
+	if not player.stamina_exhausted:
+		current_speed = walk_speed
+	else:
+		current_speed = exhausted_speed
+
+	change_animation("Exhausted Walk" if player.stamina_exhausted else "Walk")
+
 	if desired_direction != Vector3.ZERO:
 		var accel_rate := 1.0 / accel_time if accel_time > 0 else 10.0
-		var target_velocity := desired_direction * walk_speed
+		var target_velocity := desired_direction * current_speed
 		
 		player.velocity.x = lerp(player.velocity.x, target_velocity.x, accel_rate * delta)
 		player.velocity.z = lerp(player.velocity.z, target_velocity.z, accel_rate * delta)

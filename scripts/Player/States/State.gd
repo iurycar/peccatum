@@ -14,6 +14,14 @@ func enter() -> void:
 	if animation_name != "" and animation_player:
 		animation_player.travel(animation_name)
 	
+func change_animation(new_animation_name: String) -> void:
+	if animation_name == new_animation_name:
+		return
+
+	animation_name = new_animation_name
+	if animation_player:
+		animation_player.travel(animation_name)
+
 func exit() -> void:
 	pass
 

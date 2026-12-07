@@ -10,6 +10,7 @@ func _ready() -> void:
 	can_move = true
 
 func enter() -> void:
+	animation_name = "Exhausted Idle" if player.stamina_exhausted else "Idle"
 	super.enter()
 
 func physics_update(delta: float) -> void:
@@ -23,3 +24,5 @@ func physics_update(delta: float) -> void:
 	player.velocity.z = lerp(player.velocity.z, 0.0, friction * delta)
 	
 	player.move_and_slide()
+
+	change_animation("Exhausted Idle" if player.stamina_exhausted else "Idle")

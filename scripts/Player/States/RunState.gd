@@ -4,9 +4,7 @@ class_name RunState
 @export var run_speed := 7.0
 @export var accel_time := 0.2
 @export var rotation_speed := 10.0
-@export var stamina_drain_rate := 20.0
-
-var current_stamina := 100.0
+@export var stamina_drain_rate := 30.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -17,11 +15,10 @@ func enter() -> void:
 	super.enter()
 
 func physics_update(delta: float) -> void:
-	current_stamina -= stamina_drain_rate * delta
-	player.current_stamina = max(0.0, current_stamina)
+	player.current_stamina = max(0.0, player.current_stamina - stamina_drain_rate * delta) 
 
-	if current_stamina <= 0.0:
-		player.set("stamina_exhausted", true)
+	if player.current_stamina <= 0.0:
+		player.stamina_exhausted = true
 		# --------------------------------------
 		# TODO: Handle exhaustion state transition, transition to an "Exhausted" state or reduce speed.
 		# state_machine.transition_to("Exhausted")
