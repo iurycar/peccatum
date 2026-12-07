@@ -7,8 +7,8 @@ func get_class_data(name_class: String) -> Dictionary:
             return class_data
     return {}
 
-@export var classes: Array[Dictionary] = [
-    {
+@export var classes: Dictionary = {
+    "warrior": {
         "name": "Warrior",
         "description": "A strong melee fighter with high health and defense.",
         "base_health": 150,
@@ -41,7 +41,7 @@ func get_class_data(name_class: String) -> Dictionary:
             }
         ]
     },
-    {
+    "mage": {
         "name": "Mage",
         "description": "A powerful spellcaster with high mana and ranged attacks.",
         "base_health": 80,
@@ -71,7 +71,7 @@ func get_class_data(name_class: String) -> Dictionary:
             }
         ]
     },
-    {
+    "rogue": {
         "name": "Rogue",
         "description": "A stealthy and agile character with high critical damage.",
         "base_health": 100,
@@ -95,4 +95,4 @@ func get_class_data(name_class: String) -> Dictionary:
             }
         ]
     }
-]
+}
