@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bauu2ttn5wxhy"]
+
+[ext_resource type="PackedScene" uid="uid://d74rmqrxqhmf" path="res://scenes/Player/player.tscn" id="1_o5qli"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_c081s"]
+size = Vector3(15, 0.1, 15)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_sgp6g"]
+points = PackedVector3Array(7.619048, 0.069047615, 7.619048, -7.619048, -0.16904761, -7.619048, -7.619048, 0.069047615, -7.619048, 7.619048, -0.16904761, -7.619048, -7.619048, -0.16904761, 7.619048, -7.619048, 0.069047615, 7.619048, 7.619048, 0.069047615, -7.619048, 7.619048, -0.16904761, 7.619048)
+
+[node name="Main" type="Node3D" unique_id=1656738431]
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=1270990596]
+mesh = SubResource("BoxMesh_c081s")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=1253317853]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=880241583]
+shape = SubResource("ConvexPolygonShape3D_sgp6g")
+
+[node name="Player" parent="." unique_id=450102716 instance=ExtResource("1_o5qli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7393899, 1.1261925, -0.67712975)

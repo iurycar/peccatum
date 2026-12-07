@@ -1,0 +1,49 @@
+extends Node3D
+
+
+@export var follow_speed := 10.0
+@export var h_sensitivity := 0.003
+@export var v_sensitivity := 0.003
+@export var h_acceleration := 11.0
+@export var v_acceleration := 11.0
+@export var cam_v_max_deg := 75.0
+@export var cam_v_min_deg := -45.0
+@export var capture_mouse_on_ready := true
+
+
+@onready var h_pivot: Node3D = $h
+@onready var v_spring_arm: Node3D = $h/v
+@onready var player_camera: Camera3D = $h/v/PlayerCamera
+
+var mouse_is_captured := true
+var camrot_h := 0.0
+var camrot_v := 0.0
+
+func _ready() -> void:
+	camrot_h = h_pivot.rotation.y
+	camrot_v = v_spring_arm.rotation.x
+	mouse_is_captured = capture_mouse_on_ready
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if mouse_is_captured else Input.MOUSE_MODE_VISIBLE
+
+func _physics_process(delta: float) -> void:
+	var parent := get_parent() as Node3D
+	if parent:
+		global_position = global_position.lerp(parent.global_position, follow_speed * delta)
+	
+	# Limit to camera vertical rotation
+	camrot_v = clamp(camrot_v, deg_to_rad(cam_v_min_deg), deg_to_rad(cam_v_max_deg))
+	
+	h_pivot.rotation.y = lerpf(h_pivot.rotation.y, camrot_h, delta * h_acceleration)
+	v_spring_arm.rotation.x = lerpf(v_spring_arm.rotation.x, camrot_v, delta * v_acceleration)
+	
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and mouse_is_captured:
+		camrot_h += -event.relative.x * h_sensitivity
+		camrot_v += event.relative.y * v_sensitivity
+		
+	if event.is_action_pressed("toggle_mouse_capture"):
+		switch_mouse()
+
+func switch_mouse() -> void:
+	mouse_is_captured = not mouse_is_captured
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if mouse_is_captured else Input.MOUSE_MODE_VISIBLE
