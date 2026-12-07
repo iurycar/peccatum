@@ -16,6 +16,7 @@ func enter() -> void:
 func physics_update(delta: float) -> void:
 	if not player.is_on_floor():
 		player.velocity.y += player.get_player_gravity().y * delta
+		state_machine.transition_to("Fall")
 	else:
 		player.velocity.y = -floor_snap_length
 

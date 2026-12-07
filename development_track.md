@@ -17,3 +17,6 @@ UI will work with CSV.
 
 ### Double jump and gliding
 In `FallState`, it's possible to add a double jump ability and a gliding mechanics. Checking if the player is on fall state and it's holding a item or has a class ability.
+
+### Analog stick pressure
+Determine the speed of the player based in the analog stick pressure. In file `InputController`.

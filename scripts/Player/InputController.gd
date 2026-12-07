@@ -9,6 +9,8 @@ var is_sprinting: bool = false
 var is_using_controller: bool = false
 var input_strength: Vector2 = Vector2.ZERO
 
+var jump_cost: float = 20.0  # Stamina cost for jumping
+
 @export var analog_deadzone: float = 0.1
 @export var sprint_threshold: float = 0.75
 
@@ -32,7 +34,9 @@ func _handle_jump() -> void:
 	
 	var current_name := state_machine.current_state.name
 	if current_name in ["Idle", "Walk", "Run"]:
-		state_machine.transition_to("Jump")
+		if not player.stamina_exhausted and player.current_stamina >= jump_cost:
+			player.current_stamina = max(0.0, player.current_stamina - jump_cost)
+			state_machine.transition_to("Jump")
 
 
 func _handle_movement_input() -> void:
@@ -62,10 +66,14 @@ func _handle_movement_input() -> void:
 
 func _determine_sprint_state() -> void:
 	# This function determines whether the player is sprinting based on the input method and the strength of the input.
-	if is_using_controller and movement_input != Vector2.ZERO:
-		var stick_pressure = max(abs(input_strength.x), abs(input_strength.y))
-		is_sprinting = stick_pressure > sprint_threshold
-		return
+	
+	# ------------
+	# TODO: Implement controller speed detection based on analog stick pressure.
+	#if is_using_controller and movement_input != Vector2.ZERO:
+	#	var stick_pressure = max(abs(input_strength.x), abs(input_strength.y))
+	#	is_sprinting = stick_pressure > sprint_threshold
+	#	return
+	# ------------
 	is_sprinting = Input.is_action_pressed("sprint") and movement_input.length() > sprint_threshold
 
 

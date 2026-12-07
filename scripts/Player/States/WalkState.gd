@@ -17,6 +17,11 @@ func enter() -> void:
 	super.enter()
 
 func physics_update(delta: float) -> void:
+	if not player.is_on_floor():
+		player.velocity.y += player.get_player_gravity().y * delta
+		state_machine.transition_to("Fall")
+		return
+
 	var input_dir := Input.get_vector("move_left", "move_right", "move_backward", "move_forward")
 	
 	var camera: Camera3D = player.get_viewport().get_camera_3d()

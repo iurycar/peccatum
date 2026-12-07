@@ -15,6 +15,11 @@ func enter() -> void:
 	super.enter()
 
 func physics_update(delta: float) -> void:
+	if not player.is_on_floor():
+		player.velocity.y += player.get_player_gravity().y * delta
+		state_machine.transition_to("Fall")
+		return
+		
 	player.current_stamina = max(0.0, player.current_stamina - stamina_drain_rate * delta) 
 
 	if player.current_stamina <= 0.0:
