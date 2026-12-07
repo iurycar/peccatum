@@ -1,0 +1,2 @@
+extends Class
+class_name WarriorClass
