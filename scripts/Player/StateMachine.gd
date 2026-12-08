@@ -11,6 +11,7 @@ var states: Dictionary = {}
 var player: CharacterBody3D
 var animation_tree: AnimationTree
 var input_controller: InputController
+var animation_controller: AnimationController
 
 var input_queue: Array = []
 var last_hit: Dictionary = {} # Stores hit data for HitSmall/HitBig states
@@ -27,6 +28,10 @@ func _ready() -> void:
 	if not animation_tree:
 		push_warning("AnimationTree not found on Player!")
 	
+	animation_controller = player.get_node_or_null("AnimationController")
+	if not animation_controller:
+		push_warning("AnimationController not found on Player!")
+
 	_setup_input_controller()
 	_setup_states()
 	_enter_inicial_state()
@@ -48,6 +53,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func transition_to(state_name: String) -> void:
+	# Transition to a new state by name. If the state exists and is different from the current state, exit the current state and enter the new one.
 	var new_state = states.get(state_name.to_lower())
 	if not new_state or new_state == current_state:
 		return
@@ -61,6 +67,7 @@ func transition_to(state_name: String) -> void:
 
 
 func queue_input(action: String, priority: int = 0) -> void:
+	# Remove expired inputs from the queue
 	var now = Time.get_ticks_msec() / 1000.0
 	input_queue = input_queue.filter(func(item):
 		return now - item["time"] < input_buffer_time
@@ -73,6 +80,7 @@ func queue_input(action: String, priority: int = 0) -> void:
 
 
 func process_input_queue(_delta: float) -> void:
+	# Remove expired inputs from the queue
 	var now = Time.get_ticks_msec() / 1000.0
 	input_queue = input_queue.filter(func(item):
 		return now - item["time"] < input_buffer_time
@@ -81,6 +89,7 @@ func process_input_queue(_delta: float) -> void:
 
 
 func process_queued_actions() -> void:
+	# Process the input queue, attempting to execute actions in order of priority. If an action is successfully executed, it is removed from the queue. Up to 3 actions can be processed per call to avoid overwhelming the state machine.
 	if input_queue.is_empty() or not input_controller:
 		return
 	
@@ -119,6 +128,7 @@ func _setup_states() -> void:
 			child.player = player
 			child.animation_tree = animation_tree
 			child.input_controller = input_controller
+			child.animation_controller = animation_controller
 			
 			if animation_tree and animation_tree.active:
 				var playbook = animation_tree.get("parameters/playback")

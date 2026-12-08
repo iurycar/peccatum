@@ -35,5 +35,3 @@ func physics_update(delta: float) -> void:
 	player.velocity.z = lerp(player.velocity.z, 0.0, 10.0 * delta)
 	
 	player.move_and_slide()
-
-	change_animation("Exhausted Idle" if player.status.stamina_exhausted else "Idle")
