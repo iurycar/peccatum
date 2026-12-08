@@ -8,6 +8,15 @@ size = Vector3(15, 0.11445312, 20.338776)
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_o5qli"]
 points = PackedVector3Array(-7.661419, -0.21861905, -10.330819, 7.5119724, 0.10421905, 10.330819, 7.5119724, -0.21861905, 10.330819, 7.5119724, 0.10421905, -10.330819, -7.661419, 0.10421905, 10.330819, -7.661419, -0.21861905, 10.330819, 7.5119724, -0.21861905, -10.330819, -7.661419, 0.10421905, -10.330819)
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_x43lh"]
+
+[sub_resource type="Sky" id="Sky_eq47k"]
+sky_material = SubResource("ProceduralSkyMaterial_x43lh")
+
+[sub_resource type="Environment" id="Environment_c081s"]
+background_mode = 2
+sky = SubResource("Sky_eq47k")
+
 [node name="Main" type="Node3D" unique_id=1656738431]
 
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=1270990596]
@@ -22,4 +31,9 @@ shape = SubResource("ConvexPolygonShape3D_o5qli")
 [node name="Player" parent="." unique_id=450102716 instance=ExtResource("1_o5qli")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7393899, 1.1261925, -0.67712975)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=332520846]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2002800886]
+environment = SubResource("Environment_c081s")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=891237421]
+transform = Transform3D(1, 0, 0, 0, 0.9789675, 0.20401625, 0, -0.20401625, 0.9789675, 0, 0, 0)
+shadow_enabled = true

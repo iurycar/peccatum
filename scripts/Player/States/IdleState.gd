@@ -10,7 +10,7 @@ func _ready() -> void:
 	can_move = true
 
 func enter() -> void:
-	animation_name = "Exhausted Idle" if player.stamina_exhausted else "Idle"
+	animation_name = "Exhausted Idle" if player.status.stamina_exhausted else "Idle"
 	super.enter()
 
 func physics_update(delta: float) -> void:
@@ -26,4 +26,4 @@ func physics_update(delta: float) -> void:
 	
 	player.move_and_slide()
 
-	change_animation("Exhausted Idle" if player.stamina_exhausted else "Idle")
+	change_animation("Exhausted Idle" if player.status.stamina_exhausted else "Idle")

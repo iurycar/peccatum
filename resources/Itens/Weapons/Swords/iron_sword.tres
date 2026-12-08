@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ctufc1p5d2s30"]
+
+[ext_resource type="Script" uid="uid://b3xghx8xevnol" path="res://scripts/Player/Inventory/WeaponData.gd" id="1_0cxbm"]
+
+[resource]
+script = ExtResource("1_0cxbm")
+id = &"iron_sword"
+fallback_name = "Iron Sword"
+fallback_description = "A basic sword made of iron."
+metadata/_custom_type_script = "uid://b3xghx8xevnol"

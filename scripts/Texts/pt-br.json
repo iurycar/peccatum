@@ -1,5 +1,9 @@
 {
-    "first_text": [
+    "first_dialogue": [
         "Este é o primeiro texto em Português."
-    ]
+    ],
+    "basic_health_potion": {
+        "name": "Poção de Vida Básica",
+        "description": "Restaura 10 pontos de vida."
+    }
 }

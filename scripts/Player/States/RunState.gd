@@ -20,10 +20,10 @@ func physics_update(delta: float) -> void:
 		state_machine.transition_to("Fall")
 		return
 		
-	player.current_stamina = max(0.0, player.current_stamina - stamina_drain_rate * delta) 
+	player.status.current_stamina = max(0.0, player.status.current_stamina - stamina_drain_rate * delta) 
 
-	if player.current_stamina <= 0.0:
-		player.stamina_exhausted = true
+	if player.status.current_stamina <= 0.0:
+		player.status.stamina_exhausted = true
 		state_machine.transition_to("Walk")
 		return
 

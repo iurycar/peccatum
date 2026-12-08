@@ -36,4 +36,4 @@ func physics_update(delta: float) -> void:
 	
 	player.move_and_slide()
 
-	change_animation("Exhausted Idle" if player.stamina_exhausted else "Idle")
+	change_animation("Exhausted Idle" if player.status.stamina_exhausted else "Idle")

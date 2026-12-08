@@ -13,7 +13,7 @@ func _ready() -> void:
 	can_move = true
 
 func enter() -> void:
-	animation_name = "Exhausted Walk" if player.stamina_exhausted else "Walk"
+	animation_name = "Exhausted Walk" if player.status.stamina_exhausted else "Walk"
 	super.enter()
 
 func physics_update(delta: float) -> void:
@@ -44,12 +44,12 @@ func physics_update(delta: float) -> void:
 	right = right.normalized()
 	var desired_direction := (forward * input_dir.y + right * input_dir.x).normalized()
 	
-	if not player.stamina_exhausted:
+	if not player.status.stamina_exhausted:
 		current_speed = walk_speed
 	else:
 		current_speed = exhausted_speed
 
-	change_animation("Exhausted Walk" if player.stamina_exhausted else "Walk")
+	change_animation("Exhausted Walk" if player.status.stamina_exhausted else "Walk")
 
 	if desired_direction != Vector3.ZERO:
 		var accel_rate := 1.0 / accel_time if accel_time > 0 else 10.0

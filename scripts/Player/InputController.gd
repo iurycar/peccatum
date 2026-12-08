@@ -34,8 +34,8 @@ func _handle_jump() -> void:
 	
 	var current_name := state_machine.current_state.name
 	if current_name in ["Idle", "Walk", "Run"]:
-		if not player.stamina_exhausted and player.current_stamina >= jump_cost:
-			player.current_stamina = max(0.0, player.current_stamina - jump_cost)
+		if not player.status.stamina_exhausted and player.status.current_stamina >= jump_cost:
+			player.status.current_stamina = max(0.0, player.status.current_stamina - jump_cost)
 			state_machine.transition_to("Jump")
 
 
@@ -92,7 +92,7 @@ func _update_movement_state() -> void:
 			state_machine.transition_to("Idle")
 		return
 	
-	if is_sprinting and not player.get("stamina_exhausted"):
+	if is_sprinting and not player.status.stamina_exhausted:
 		if current_name != "Run":
 			state_machine.transition_to("Run")
 		return

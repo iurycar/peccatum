@@ -1,0 +1,50 @@
+extends Node
+class_name Status
+
+@export var max_health: float = 100.0
+@export var current_health: float = 100.0
+@export var health_regen_rate: float = 0.0 # Health regeneration rate per second
+
+@export var max_mana: float = 50.0
+@export var current_mana: float = 50.0
+@export var mana_regen_rate: float = 0.5 # Mana regeneration rate per
+
+@export var max_stamina: float = 100.0
+@export var current_stamina: float = 100.0
+@export var stamina_regen_rate: float = 15.0 # Stamina regeneration rate per second
+@export var stamina_exhausted: bool = false
+@export var stamina_recovery_threshold: float = 100.0 # Stamina value at which the player is no longer exhausted
+
+@export var invincible: bool = false
+@export var invincibility_duration: float = 1.0 # Duration of invincibility in seconds after taking damage
+
+func _ready() -> void:
+	current_health = max_health
+	current_mana = max_mana
+	current_stamina = max_stamina
+	stamina_recovery_threshold = max_stamina
+
+func heal(amount: float) -> void:
+	current_health = min(current_health + amount, max_health)
+
+func restore_mana(amount: float) -> void:
+	current_mana = min(current_mana + amount, max_mana)
+
+func restore_stamina(amount: float) -> void:
+	current_stamina = min(current_stamina + amount, max_stamina)
+	if stamina_exhausted and current_stamina >= stamina_recovery_threshold:
+		stamina_exhausted = false
+
+func regenerate_stamina(delta: float) -> void:
+	current_stamina = min(current_stamina + stamina_regen_rate * delta, max_stamina)
+
+
+func regenerate_mana(delta: float) -> void:
+	current_mana = min(current_mana + mana_regen_rate * delta, max_mana)
+
+func regenerate_health(delta: float) -> void:
+	current_health = min(current_health + health_regen_rate * delta, max_health)
+
+
+func apply_speed_buff(amount: float, duration: float) -> void:
+	pass

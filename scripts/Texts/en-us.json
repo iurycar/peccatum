@@ -1,5 +1,13 @@
 {
     "first_text": [
         "This is the first text in English."
-    ]
+    ],
+    "basic_health_potion": {
+        "name": "Basic Health Potion",
+        "description": "Restores 10 points of health."
+    },
+    "iron_sword": {
+        "name": "Iron Sword",
+        "description": "A basic sword made of iron."
+    }
 }
