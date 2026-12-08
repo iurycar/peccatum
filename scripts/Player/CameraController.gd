@@ -1,9 +1,12 @@
 extends Node3D
 
 
-@export var follow_speed := 10.0
+@export var follow_speed := 15.0
 @export var h_sensitivity := 0.003
 @export var v_sensitivity := 0.003
+@export var joy_h_sensitivity := 2.5 # Radians per second
+@export var joy_v_sensitivity := 2.5 # Radians per second
+@export var invert_joy_v := false
 @export var h_acceleration := 11.0
 @export var v_acceleration := 11.0
 @export var cam_v_max_deg := 75.0
@@ -31,6 +34,12 @@ func _physics_process(delta: float) -> void:
 	if parent:
 		global_position = global_position.lerp(parent.global_position, follow_speed * delta)
 	
+	var joy_input := Input.get_vector("cam_left", "cam_right", "cam_down", "cam_up")
+	if joy_input != Vector2.ZERO:
+		var y_dir := -1.0 if invert_joy_v else 1.0
+		camrot_h += -joy_input.x * joy_h_sensitivity * delta
+		camrot_v += joy_input.y * joy_v_sensitivity * y_dir * delta
+
 	# Limit to camera vertical rotation
 	camrot_v = clamp(camrot_v, deg_to_rad(cam_v_min_deg), deg_to_rad(cam_v_max_deg))
 	
