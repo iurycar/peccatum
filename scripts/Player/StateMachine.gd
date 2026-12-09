@@ -4,7 +4,6 @@ class_name StateMachine
 @export var input_buffer_time: float = 0.25
 
 var inicial_state: State
-
 var current_state: State
 var states: Dictionary = {}
 
@@ -15,6 +14,8 @@ var animation_controller: AnimationController
 
 var input_queue: Array = []
 var last_hit: Dictionary = {} # Stores hit data for HitSmall/HitBig states
+
+var combo_counter: int = 0
 
 func _ready() -> void:
 	await get_tree().process_frame
@@ -64,7 +65,6 @@ func transition_to(state_name: String) -> void:
 	current_state.enter()
 
 	call_deferred("process_queued_actions")
-
 
 
 func queue_input(action: String, priority: int = 0) -> void:
@@ -164,7 +164,6 @@ func consume_buffered_input(action: String) -> void:
 			return
 
 # COMBO TRACKING (used by Attack states)
-var combo_counter: int = 0
 func get_combo_count() -> int:
 	return combo_counter
 

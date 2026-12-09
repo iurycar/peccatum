@@ -3,9 +3,10 @@ class_name Inventory
 
 signal inventory_updated
 
-@export var max_slots: int = 36
+@export var max_slots: int = 40
 @export var max_weight: float = 100.0
 @export var selected_slot_index: int = 0
+@export var equipped_weapon_type: String = "DAGGER"
 
 var slots: Array[InventorySlot] = []
 var current_weight: float = 0.0

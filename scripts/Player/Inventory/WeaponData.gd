@@ -1,9 +1,10 @@
 extends ItemData
 class_name WeaponData
 
-enum WeaponCategory { SWORD, BOW, STAFF, DAGGER, AXE, MACE, SPEAR, HAMMER }
+enum WeaponCategory { SWORD, BOW, STAFF, DAGGER, AXE, MACE, SPEAR, HAMMER, PICKAXE }
 
 @export var category: WeaponCategory = WeaponCategory.SWORD
+@export var weapon_type: String = "ONEHANDED" # Options: "ONEHANDED", "TWOHANDED", "BOW", "STAFF", etc.
 @export var damage: float = 10.0
 @export var attack_speed: float = 1.0
 @export var range_distance: float = 1.5

@@ -3,8 +3,11 @@ class_name AnimationController
 
 @export var anim_tree: AnimationTree
 
+@onready var player: CharacterBody3D = get_parent() as CharacterBody3D
+
 const MOVE_TRANSITION := "parameters/Movement/move_transition/transition_request"
 const COMBAT_TRANSITION := "parameters/Combat/combat_transition/transition_request"
+const FEEDBACK_TRANSITION := "parameters/Feedback/feedback_transition/transition_request"
 
 enum Mode { MOVEMENT, COMBAT, FEEDBACK }
 
@@ -69,7 +72,7 @@ func handle_animation(anim_name: String) -> void:
 	elif current_mode == Mode.COMBAT:
 		anim_tree.set(COMBAT_TRANSITION, anim_name)
 	elif current_mode == Mode.FEEDBACK:
-		anim_tree.set(COMBAT_TRANSITION, anim_name)
+		anim_tree.set(FEEDBACK_TRANSITION, anim_name)
 
 
 func equip_weapon_animations(library_key: String) -> void:
@@ -88,11 +91,13 @@ func equip_weapon_animations(library_key: String) -> void:
 	if not combat_tree or not anim_player:
 		push_error("AnimationController: Combat blend tree or AnimationPlayer not found!")
 		return
-	
+
 	for slot in COMBO_SLOTS:
+		if not combat_tree.has_node(slot):
+			continue
+			
 		var anim_node := combat_tree.get_node(slot) as AnimationNodeAnimation
 		if not anim_node:
-			push_error("AnimationController: AnimationNode for slot '%s' not found!" % slot)
 			continue
 		
 		var full_anim_name := "%s/%s" % [current_library, slot]
@@ -101,7 +106,6 @@ func equip_weapon_animations(library_key: String) -> void:
 			anim_node.animation = full_anim_name
 		elif anim_player.has_animation("Unarmed/" + slot):
 			anim_node.animation = "Unarmed/" + slot
-
 
 func get_max_combo_steps(attack_type: String) -> int:
 	if not anim_player:

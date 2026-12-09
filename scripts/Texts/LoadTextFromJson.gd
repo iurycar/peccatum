@@ -17,7 +17,7 @@ extends Node
 #       }
 #     }
 
-var files_path: String = "res://scripts/Texts"
+var files_path: String = "res://data/texts"
 var current_language: String = "en-us"
 var text_dict: Dictionary = {}
 

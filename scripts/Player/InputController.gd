@@ -55,7 +55,9 @@ func _handle_attack(type: String) -> void:
 		var attack_state := state_machine.states.get("attack") as AttackState
 		if attack_state:
 			attack_state.attack_type = type
-			
+		
+		player.velocity = Vector3.ZERO  # Stop movement when starting an attack
+
 		state_machine.reset_combo()
 		state_machine.transition_to("Attack")
 

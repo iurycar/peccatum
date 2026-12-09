@@ -13,7 +13,8 @@ class_name Status
 @export var current_stamina: float = 100.0
 @export var stamina_regen_rate: float = 15.0 # Stamina regeneration rate per second
 @export var stamina_exhausted: bool = false
-@export var stamina_recovery_threshold: float = 100.0 # Stamina value at which the player is no longer exhausted
+@export var stamina_porcentage: float = 0.6 # Stamina % value at which the player is no longer exhausted
+var stamina_recovery_threshold: float 
 
 @export var invincible: bool = false
 @export var invincibility_duration: float = 1.0 # Duration of invincibility in seconds after taking damage
@@ -22,7 +23,7 @@ func _ready() -> void:
 	current_health = max_health
 	current_mana = max_mana
 	current_stamina = max_stamina
-	stamina_recovery_threshold = max_stamina
+	stamina_recovery_threshold = max_stamina * stamina_porcentage
 
 func heal(amount: float) -> void:
 	current_health = min(current_health + amount, max_health)
@@ -35,9 +36,15 @@ func restore_stamina(amount: float) -> void:
 	if stamina_exhausted and current_stamina >= stamina_recovery_threshold:
 		stamina_exhausted = false
 
+func reduce_stamina(amount: float) -> void:
+	current_stamina = max(current_stamina - amount, 0)
+	if current_stamina <= 0:
+		stamina_exhausted = true
+
 func regenerate_stamina(delta: float) -> void:
 	current_stamina = min(current_stamina + stamina_regen_rate * delta, max_stamina)
-
+	if stamina_exhausted and current_stamina >= stamina_recovery_threshold:
+		stamina_exhausted = false
 
 func regenerate_mana(delta: float) -> void:
 	current_mana = min(current_mana + mana_regen_rate * delta, max_mana)

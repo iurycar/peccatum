@@ -1,0 +1,162 @@
+{
+    "UNARMED": {
+        "stamina_cost": {
+            "LIGHT_ATTACK_COST": 3,
+            "HEAVY_ATTACK_COST": 6
+        },
+        "light_attack": {
+            "LIGHT_COMBO_1_DURATION": 0.81669,
+            "LIGHT_COMBO_2_DURATION": 0.0,
+            "LIGHT_COMBO_3_DURATION": 0.0,
+            "LIGHT_COMBO_1_CUT_TIME": 0.78,
+            "LIGHT_COMBO_2_CUT_TIME": 0.0,
+            "LIGHT_COMBO_3_CUT_TIME": 0.0,
+            "LIGHT_COMBO_1_IMPULSE": 8.0,
+            "LIGHT_COMBO_2_IMPULSE": 0.0,
+            "LIGHT_COMBO_3_IMPULSE": 0.0,
+            "LIGHT_COMBO_1_END_LUNGE_RATIO": 0.3,
+            "LIGHT_COMBO_2_END_LUNGE_RATIO": 0.0,
+            "LIGHT_COMBO_3_END_LUNGE_RATIO": 0.0,
+            "LIGHT_COMBO_1_START_LUNGE_RATIO": 0.7,
+            "LIGHT_COMBO_2_START_LUNGE_RATIO": 0.0,
+            "LIGHT_COMBO_3_START_LUNGE_RATIO": 0.0
+        },
+        "heavy_attack": {
+            "HEAVY_COMBO_1_DURATION": 0.65331,
+            "HEAVY_COMBO_2_DURATION": 0.0,
+            "HEAVY_COMBO_3_DURATION": 0.0,
+            "HEAVY_COMBO_1_CUT_TIME": 0.6,
+            "HEAVY_COMBO_2_CUT_TIME": 0.0,
+            "HEAVY_COMBO_3_CUT_TIME": 0.0,
+            "HEAVY_COMBO_1_IMPULSE": 4.0,
+            "HEAVY_COMBO_2_IMPULSE": 0.0,
+            "HEAVY_COMBO_3_IMPULSE": 0.0,
+            "HEAVY_COMBO_1_START_LUNGE_RATIO": 0.3,
+            "HEAVY_COMBO_2_START_LUNGE_RATIO": 0.0,
+            "HEAVY_COMBO_3_START_LUNGE_RATIO": 0.0,
+            "HEAVY_COMBO_1_END_LUNGE_RATIO": 0.7,
+            "HEAVY_COMBO_2_END_LUNGE_RATIO": 0.0,
+            "HEAVY_COMBO_3_END_LUNGE_RATIO": 0.0
+        }
+    },
+    "ONEHANDED": {
+        "stamina_cost": {
+            "LIGHT_ATTACK_COST": 10,
+            "HEAVY_ATTACK_COST": 20
+        },
+        "light_attack": {
+            "LIGHT_COMBO_1_DURATION": 0.7,
+            "LIGHT_COMBO_2_DURATION": 0.74669,
+            "LIGHT_COMBO_3_DURATION": 0.95669,
+            "LIGHT_COMBO_1_CUT_TIME": 0.65,
+            "LIGHT_COMBO_2_CUT_TIME": 0.68,
+            "LIGHT_COMBO_3_CUT_TIME": 0.85,
+            "LIGHT_COMBO_1_IMPULSE": 20.0,
+            "LIGHT_COMBO_2_IMPULSE": 25.0,
+            "LIGHT_COMBO_3_IMPULSE": 30.0,
+            "LIGHT_COMBO_1_START_LUNGE_RATIO": 0.3,
+            "LIGHT_COMBO_2_START_LUNGE_RATIO": 0.0,
+            "LIGHT_COMBO_3_START_LUNGE_RATIO": 0.0,
+            "LIGHT_COMBO_1_END_LUNGE_RATIO": 0.7,
+            "LIGHT_COMBO_2_END_LUNGE_RATIO": 0.0,
+            "LIGHT_COMBO_3_END_LUNGE_RATIO": 0.0
+        },
+        "heavy_attack": {
+            "HEAVY_COMBO_1_DURATION": 0.93331,
+            "HEAVY_COMBO_2_DURATION": 1.12,
+            "HEAVY_COMBO_3_DURATION": 0.0,
+            "HEAVY_COMBO_1_CUT_TIME": 0.8,
+            "HEAVY_COMBO_2_CUT_TIME": 1.0,
+            "HEAVY_COMBO_3_CUT_TIME": 0.0,
+            "HEAVY_COMBO_1_IMPULSE": 40.0,
+            "HEAVY_COMBO_2_IMPULSE": 45.0,
+            "HEAVY_COMBO_3_IMPULSE": 0.0,
+            "HEAVY_COMBO_1_START_LUNGE_RATIO": 0.3,
+            "HEAVY_COMBO_2_START_LUNGE_RATIO": 0.3,
+            "HEAVY_COMBO_3_START_LUNGE_RATIO": 0.0,
+            "HEAVY_COMBO_1_END_LUNGE_RATIO": 0.6,
+            "HEAVY_COMBO_2_END_LUNGE_RATIO": 0.6,
+            "HEAVY_COMBO_3_END_LUNGE_RATIO": 0.0
+        }
+    },
+    "TWOHANDED": {
+        "stamina_cost": {
+            "LIGHT_ATTACK_COST": 10,
+            "HEAVY_ATTACK_COST": 20
+        },
+        "light_attack": {
+            "LIGHT_COMBO_1_DURATION": 1.1434,
+            "LIGHT_COMBO_2_DURATION": 1.12,
+            "LIGHT_COMBO_3_DURATION": 0.77,
+            "LIGHT_COMBO_1_CUT_TIME": 0.9,
+            "LIGHT_COMBO_2_CUT_TIME": 0.9,
+            "LIGHT_COMBO_3_CUT_TIME": 0.67,
+            "LIGHT_COMBO_1_IMPULSE": 5.0,
+            "LIGHT_COMBO_2_IMPULSE": 6.0,
+            "LIGHT_COMBO_3_IMPULSE": 4.0,
+            "LIGHT_COMBO_1_START_LUNGE_RATIO": 0.6,
+            "LIGHT_COMBO_2_START_LUNGE_RATIO": 0.3,
+            "LIGHT_COMBO_3_START_LUNGE_RATIO": 0.4,
+            "LIGHT_COMBO_1_END_LUNGE_RATIO": 0.7,
+            "LIGHT_COMBO_2_END_LUNGE_RATIO": 0.4,
+            "LIGHT_COMBO_3_END_LUNGE_RATIO": 0.5
+        },
+        "heavy_attack": {
+            "HEAVY_COMBO_1_DURATION": 1.68,
+            "HEAVY_COMBO_2_DURATION": 0.0,
+            "HEAVY_COMBO_3_DURATION": 0.0,
+            "HEAVY_COMBO_1_CUT_TIME": 1.2,
+            "HEAVY_COMBO_2_CUT_TIME": 0.0,
+            "HEAVY_COMBO_3_CUT_TIME": 0.0,
+            "HEAVY_COMBO_1_IMPULSE": 10.0,
+            "HEAVY_COMBO_2_IMPULSE": 0.0,
+            "HEAVY_COMBO_3_IMPULSE": 0.0,
+            "HEAVY_COMBO_1_START_LUNGE_RATIO": 0.25,
+            "HEAVY_COMBO_2_START_LUNGE_RATIO": 0.0,
+            "HEAVY_COMBO_3_START_LUNGE_RATIO": 0.0,
+            "HEAVY_COMBO_1_END_LUNGE_RATIO": 0.6,
+            "HEAVY_COMBO_2_END_LUNGE_RATIO": 0.0,
+            "HEAVY_COMBO_3_END_LUNGE_RATIO": 0.0
+        }
+    },
+    "DAGGER": {
+        "stamina_cost": {
+            "LIGHT_ATTACK_COST": 5,
+            "HEAVY_ATTACK_COST": 10
+        },
+        "light_attack": {
+            "LIGHT_COMBO_1_DURATION": 0.88669,
+            "LIGHT_COMBO_2_DURATION": 0.81669,
+            "LIGHT_COMBO_3_DURATION": 0.0,
+            "LIGHT_COMBO_1_CUT_TIME": 0.8,
+            "LIGHT_COMBO_2_CUT_TIME": 0.75,
+            "LIGHT_COMBO_3_CUT_TIME": 0.0,
+            "LIGHT_COMBO_1_IMPULSE": 4.0,
+            "LIGHT_COMBO_2_IMPULSE": 10.0,
+            "LIGHT_COMBO_3_IMPULSE": 0.0,
+            "LIGHT_COMBO_1_START_LUNGE_RATIO": 0.4,
+            "LIGHT_COMBO_2_START_LUNGE_RATIO": 0.5,
+            "LIGHT_COMBO_3_START_LUNGE_RATIO": 0.0,
+            "LIGHT_COMBO_1_END_LUNGE_RATIO": 0.6,
+            "LIGHT_COMBO_2_END_LUNGE_RATIO": 0.7,
+            "LIGHT_COMBO_3_END_LUNGE_RATIO": 0.0
+        },
+        "heavy_attack": {
+            "HEAVY_COMBO_1_DURATION": 1.12,
+            "HEAVY_COMBO_2_DURATION": 0.0,
+            "HEAVY_COMBO_3_DURATION": 0.0,
+            "HEAVY_COMBO_1_CUT_TIME": 1.0,
+            "HEAVY_COMBO_2_CUT_TIME": 0.0,
+            "HEAVY_COMBO_3_CUT_TIME": 0.0,
+            "HEAVY_COMBO_1_IMPULSE": 15.0,
+            "HEAVY_COMBO_2_IMPULSE": 0.0,
+            "HEAVY_COMBO_3_IMPULSE": 0.0,
+            "HEAVY_COMBO_1_START_LUNGE_RATIO": 0.3,
+            "HEAVY_COMBO_2_START_LUNGE_RATIO": 0.0,
+            "HEAVY_COMBO_3_START_LUNGE_RATIO": 0.0,
+            "HEAVY_COMBO_1_END_LUNGE_RATIO": 0.45,
+            "HEAVY_COMBO_2_END_LUNGE_RATIO": 0.0,
+            "HEAVY_COMBO_3_END_LUNGE_RATIO": 0.0
+        }
+    }
+}
