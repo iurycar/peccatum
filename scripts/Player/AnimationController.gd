@@ -16,12 +16,14 @@ const LIBRARY := {
 	"STAFF": "Staff", 
 	"DAGGER": "Dagger", 
 	"SHIELD": "Shield",
-	"UNARMED": "Unarmed"
+	"UNARMED": "Unarmed",
+	"ONEHANDED": "OneHanded",
+	"TWOHANDED": "TwoHanded"
 }
 const COMBO_SLOTS := ["light_1", "light_2", "light_3", "heavy_1", "heavy_2", "heavy_3"]
 
-var current_library := LIBRARY["UNARMED"]
-
+var initial_library := LIBRARY["TWOHANDED"]
+var current_library := initial_library
 var state_machine: AnimationNodeStateMachinePlayback
 var current_mode: Mode = Mode.MOVEMENT
 var anim_player: AnimationPlayer
@@ -38,7 +40,7 @@ func _ready() -> void:
 	state_machine = anim_tree.get("parameters/playback")
 	anim_player = anim_tree.get_node_or_null(anim_tree.anim_player)
 
-	equip_weapon_animations(LIBRARY["UNARMED"])
+	equip_weapon_animations(initial_library)
 	if state_machine:
 		state_machine.travel("Movement")
 
@@ -53,6 +55,8 @@ func set_mode(new_mode: Mode) -> void:
 			state_machine.travel("Movement")
 		Mode.COMBAT:
 			state_machine.travel("Combat")
+		Mode.FEEDBACK:
+			state_machine.travel("Feedback")
 
 
 func handle_animation(anim_name: String) -> void:
@@ -64,17 +68,20 @@ func handle_animation(anim_name: String) -> void:
 		anim_tree.set(MOVE_TRANSITION, anim_name)
 	elif current_mode == Mode.COMBAT:
 		anim_tree.set(COMBAT_TRANSITION, anim_name)
+	elif current_mode == Mode.FEEDBACK:
+		anim_tree.set(COMBAT_TRANSITION, anim_name)
 
 
-func equip_weapon_animations(library_name: String) -> void:
-	library_name = library_name.to_upper()
+func equip_weapon_animations(library_key: String) -> void:
+	var key := library_key.to_upper()
 
-	if library_name in LIBRARY.values():
-		current_library = LIBRARY[library_name]
+	if LIBRARY.has(key):
+		current_library = LIBRARY[key]
 		anim_tree.set("parameters/Combat/combat_library", current_library)
 	else:
-		push_error("AnimationController: Invalid animation library: %s" % library_name)
-	
+		push_error("AnimationController: Invalid animation library: %s" % library_key)
+		return
+
 	var root_sm := anim_tree.tree_root as AnimationNodeStateMachine
 	var combat_tree := root_sm.get_node("Combat") as AnimationNodeBlendTree
 
@@ -88,14 +95,13 @@ func equip_weapon_animations(library_name: String) -> void:
 			push_error("AnimationController: AnimationNode for slot '%s' not found!" % slot)
 			continue
 		
-		var full_anim_name := "%s_%s" % [current_library, slot]
+		var full_anim_name := "%s/%s" % [current_library, slot]
 
 		if anim_player.has_animation(full_anim_name):
 			anim_node.animation = full_anim_name
 		elif anim_player.has_animation("Unarmed/" + slot):
 			anim_node.animation = "Unarmed/" + slot
-		else:
-			push_error("AnimationController: Animation '%s' not found in AnimationPlayer!" % full_anim_name)
+
 
 func get_max_combo_steps(attack_type: String) -> int:
 	if not anim_player:

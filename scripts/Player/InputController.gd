@@ -27,6 +27,12 @@ func _poll_input() -> void:
 	if Input.is_action_just_pressed("jump"):
 		_handle_jump()
 
+	if Input.is_action_just_pressed("light_attack"):
+		_handle_attack("light")
+
+	if Input.is_action_just_pressed("heavy_attack"):
+		_handle_attack("heavy")
+
 
 func _handle_jump() -> void:
 	if not state_machine.current_state:
@@ -37,6 +43,24 @@ func _handle_jump() -> void:
 		if not player.status.stamina_exhausted and player.status.current_stamina >= jump_cost:
 			player.status.current_stamina = max(0.0, player.status.current_stamina - jump_cost)
 			state_machine.transition_to("Jump")
+
+
+
+func _handle_attack(type: String) -> void:
+	if not state_machine.current_state:
+		return
+	
+	var current_name := state_machine.current_state.name
+	if current_name in ["Idle", "Walk", "Run"]:
+		var attack_state := state_machine.states.get("attack") as AttackState
+		if attack_state:
+			attack_state.attack_type = type
+			
+		state_machine.reset_combo()
+		state_machine.transition_to("Attack")
+
+	elif current_name == "Attack":
+		state_machine.queue_input("attack_"+type, 1)
 
 
 func _handle_movement_input() -> void:

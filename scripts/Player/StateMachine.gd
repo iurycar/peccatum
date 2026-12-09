@@ -66,6 +66,7 @@ func transition_to(state_name: String) -> void:
 	call_deferred("process_queued_actions")
 
 
+
 func queue_input(action: String, priority: int = 0) -> void:
 	# Remove expired inputs from the queue
 	var now = Time.get_ticks_msec() / 1000.0
@@ -175,4 +176,4 @@ func reset_combo() -> void:
 
 
 func get_current_state_name() -> String:
-	return current_state.name if current_state else ""
+	return current_state.name if current_state.name else ""
