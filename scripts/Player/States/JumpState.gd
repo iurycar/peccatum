@@ -20,9 +20,10 @@ func physics_update(delta: float) -> void:
 	if not has_jumped and player.is_on_floor():
 		player.velocity.y = jump_force
 		has_jumped = true
-	
+
 	var input_dir = input_controller.movement_input
 	if input_dir.length() > 0.1:
+		move_speed = player.status.get_speed("Jump")
 		var camera := player.get_viewport().get_camera_3d()
 		var forward: Vector3
 		var right: Vector3

@@ -175,4 +175,4 @@ func reset_combo() -> void:
 
 
 func get_current_state_name() -> String:
-	return current_state.name if current_state.name else ""
+	return current_state.name

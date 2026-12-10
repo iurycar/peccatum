@@ -10,6 +10,7 @@ var is_using_controller: bool = false
 var input_strength: Vector2 = Vector2.ZERO
 
 var jump_cost: float = 20.0  # Stamina cost for jumping
+var dodge_cost: float = 20.0  # Stamina cost for dodging
 
 @export var analog_deadzone: float = 0.1
 @export var sprint_threshold: float = 0.75
@@ -32,6 +33,9 @@ func _poll_input() -> void:
 
 	if Input.is_action_just_pressed("heavy_attack"):
 		_handle_attack("heavy")
+	
+	if Input.is_action_just_pressed("dodge"):
+		_handle_dodge()
 
 
 func _handle_jump() -> void:
@@ -45,8 +49,21 @@ func _handle_jump() -> void:
 			state_machine.transition_to("Jump")
 
 
+func _handle_dodge() -> void:
+	if not state_machine.current_state:
+		return
+	
+	var current_name := state_machine.current_state.name
+	if current_name in ["Idle", "Walk", "Run", "Attack"]:
+		if not player.status.stamina_exhausted and player.status.current_stamina >= dodge_cost:
+			player.status.reduce_stamina(dodge_cost)
+			state_machine.transition_to("Dodge")
+
 
 func _handle_attack(type: String) -> void:
+	if player.status.stamina_exhausted:
+		return
+	
 	if not state_machine.current_state:
 		return
 	
@@ -161,7 +178,9 @@ func try_execute_action(action: String) -> bool:
 		"jump":
 			_handle_jump()
 			return true
-	
+		"dodge":
+			_handle_dodge()
+			return true	
 	return false
 
 

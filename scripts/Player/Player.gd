@@ -8,7 +8,8 @@ var speed_multiplier: float = 1.0
 
 @onready var state_machine: Node = $StateMachine
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
-@onready var AnimationController: Node = $AnimationController
+@onready var animation_controller: Node = $AnimationController
+@onready var camera_controller: Node = $CameraMount
 @onready var inventory: Node = $Inventory
 @onready var status: Node = $Status
 
@@ -21,7 +22,6 @@ func get_current_weapon_type() -> String:
 func get_player_gravity() -> Vector3:
 	return Vector3(0, gravity, 0)
 
-
 func _process(delta: float) -> void:
 	if status.current_stamina <= 0.0:
 		status.stamina_exhausted = true
@@ -32,7 +32,7 @@ func _process(delta: float) -> void:
 
 	if current_weapon_type != inventory.equipped_weapon_type:
 		current_weapon_type = inventory.equipped_weapon_type
-		AnimationController.equip_weapon_animations(current_weapon_type)
+		animation_controller.equip_weapon_animations(current_weapon_type)
 
 	if inventory.current_weight > inventory.max_weight:
 		status.stamina_exhausted = true

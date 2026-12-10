@@ -26,6 +26,8 @@ func physics_update(delta: float) -> void:
 		state_machine.transition_to("Walk")
 		return
 
+	run_speed = player.status.get_speed("Run")
+
 	var input_dir := Input.get_vector("move_left", "move_right", "move_backward", "move_forward")
 	
 	var camera: Camera3D = player.get_viewport().get_camera_3d()

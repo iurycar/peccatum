@@ -4,12 +4,14 @@ class_name AnimationController
 @export var anim_tree: AnimationTree
 
 @onready var player: CharacterBody3D = get_parent() as CharacterBody3D
+@onready var camera_controller: Node = get_parent().get_node_or_null("CameraController")
 
 const MOVE_TRANSITION := "parameters/Movement/move_transition/transition_request"
 const COMBAT_TRANSITION := "parameters/Combat/combat_transition/transition_request"
 const FEEDBACK_TRANSITION := "parameters/Feedback/feedback_transition/transition_request"
+const DODGE_TRANSITION := "parameters/Movement/dodge_transition/transition_request"
 
-enum Mode { MOVEMENT, COMBAT, FEEDBACK }
+enum Mode { MOVEMENT, COMBAT, FEEDBACK, DODGE }
 
 # Const to hold the names of the animation libraries for different weapon types
 # Standardized to match the naming convention used in the AnimationTree
@@ -60,6 +62,8 @@ func set_mode(new_mode: Mode) -> void:
 			state_machine.travel("Combat")
 		Mode.FEEDBACK:
 			state_machine.travel("Feedback")
+		Mode.DODGE:
+			state_machine.travel("Dodge")
 
 
 func handle_animation(anim_name: String) -> void:
@@ -73,6 +77,9 @@ func handle_animation(anim_name: String) -> void:
 		anim_tree.set(COMBAT_TRANSITION, anim_name)
 	elif current_mode == Mode.FEEDBACK:
 		anim_tree.set(FEEDBACK_TRANSITION, anim_name)
+	elif current_mode == Mode.DODGE:
+		anim_tree.set(DODGE_TRANSITION, anim_name)
+
 
 
 func equip_weapon_animations(library_key: String) -> void:

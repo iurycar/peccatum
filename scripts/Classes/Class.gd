@@ -2,8 +2,6 @@ extends Node
 class_name Class
 
 @export var character_class_name: String
-
-@export var name: StringName
 @export var description: String
 
 # Base stats for the character class
